@@ -1,0 +1,14 @@
+Taruh foto produk di folder ini dengan nama file persis seperti di bawah.
+Format boleh .jpg, .jpeg, .png, atau .webp. Maksimal 2 MB per foto.
+
+Nama file (tanpa ekstensi)       Produk
+-------------------------------  -----------------------------------
+velg-racing-17-hitam-doff        Velg Racing 17 Inch Hitam Doff
+ban-performa-205-50-r17          Ban Performa 205/50 R17
+headlamp-led-projector           Headlamp LED Projector Bi-Beam
+lampu-kabut-led-putih            Lampu Kabut LED Putih
+spoiler-belakang-sporty          Spoiler Belakang Sporty
+body-kit-lengkap-sporty          Body Kit Lengkap Sporty
+head-unit-android-9-inch         Head Unit Android 9 Inch
+sarung-jok-kulit-sintetis        Sarung Jok Kulit Sintetis
+speaker-coaxial-6-5-inch         Speaker Coaxial 6.5 Inch

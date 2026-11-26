@@ -1,0 +1,59 @@
+Kredit foto produk (sumber: Wikimedia Commons)
+Foto hanya ilustrasi, bukan barang yang dijual. Selain CC0, lisensinya mewajibkan
+pencantuman pembuat dan lisensi. Perubahan: foto diperkecil ke lebar maksimal 960 px
+(kecuali yang aslinya lebih kecil) dan nama file diganti. Foto spoiler yang dipakai di
+website (public/uploads/produk) juga diberi bidang putih atas-bawah agar menjadi persegi.
+
+Velg Racing 17 Inch Hitam Doff (velg-racing-17-hitam-doff.jpg)
+  Judul   : McLaren Senna prototype wheel.jpg
+  Pembuat : Tristan Surtel
+  Lisensi : CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0
+  Sumber  : https://commons.wikimedia.org/wiki/File:McLaren_Senna_prototype_wheel.jpg
+
+Ban Performa 205/50 R17 (ban-performa-205-50-r17.jpg)
+  Judul   : Tyres 2.jpg
+  Pembuat : ProjectManhattan
+  Lisensi : CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0
+  Sumber  : https://commons.wikimedia.org/wiki/File:Tyres_2.jpg
+
+Headlamp LED Projector Bi-Beam (headlamp-led-projector.jpg)
+  Judul   : 2014 Proton Suprima S Premium - Headlights.jpg
+  Pembuat : Aero777
+  Lisensi : CC BY-SA 2.5 my https://creativecommons.org/licenses/by-sa/2.5/my/deed.en
+  Sumber  : https://commons.wikimedia.org/wiki/File:2014_Proton_Suprima_S_Premium_-_Headlights.jpg
+
+Lampu Kabut LED Putih (lampu-kabut-led-putih.jpg)
+  Judul   : SM4122 Light Kit.jpg
+  Pembuat : Jcrispin64
+  Lisensi : CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0
+  Sumber  : https://commons.wikimedia.org/wiki/File:SM4122_Light_Kit.jpg
+
+Spoiler Belakang Sporty (spoiler-belakang-sporty.jpg)
+  Judul   : " 13 - Italian sport car - Alfa Romeo 4C rear spoiler carbon fiber.jpg
+  Pembuat : Clément Bucco-Lechat
+  Lisensi : CC BY-SA 3.0 it https://creativecommons.org/licenses/by-sa/3.0/it/deed.en
+  Sumber  : https://commons.wikimedia.org/wiki/File:%22_13_-_Italian_sport_car_-_Alfa_Romeo_4C_rear_spoiler_carbon_fiber.jpg
+
+Body Kit Lengkap Sporty (body-kit-lengkap-sporty.jpg)
+  Judul   : Liberty walk 86.jpg
+  Pembuat : Iorisrandombses5001
+  Lisensi : CC0 http://creativecommons.org/publicdomain/zero/1.0/deed.en
+  Sumber  : https://commons.wikimedia.org/wiki/File:Liberty_walk_86.jpg
+
+Head Unit Android 9 Inch (head-unit-android-9-inch.jpg)
+  Judul   : Dacia non original radio with Android Car.jpg
+  Pembuat : Palu
+  Lisensi : CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0
+  Sumber  : https://commons.wikimedia.org/wiki/File:Dacia_non_original_radio_with_Android_Car.jpg
+
+Sarung Jok Kulit Sintetis (sarung-jok-kulit-sintetis.png)
+  Judul   : Car-seat-cover.png
+  Pembuat : Amaijani12
+  Lisensi : CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0
+  Sumber  : https://commons.wikimedia.org/wiki/File:Car-seat-cover.png
+
+Speaker Coaxial 6.5 Inch (speaker-coaxial-6-5-inch.jpg)
+  Judul   : Infinity Reference 6022si 6.5inch car speaker top view.jpeg
+  Pembuat : Zuzu
+  Lisensi : CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0
+  Sumber  : https://commons.wikimedia.org/wiki/File:Infinity_Reference_6022si_6.5inch_car_speaker_top_view.jpeg
