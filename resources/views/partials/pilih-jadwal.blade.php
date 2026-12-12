@@ -3,7 +3,7 @@
     <label class="small fw-bold text-uppercase mb-2 d-block">Tanggal pemasangan</label>
     <input type="date" name="tanggal" id="tanggal" class="input-el" style="max-width:240px"
            min="{{ now()->toDateString() }}" max="{{ now()->addDays(30)->toDateString() }}" value="{{ old('tanggal', ($tanggal ?? now()->addDay())->toDateString()) }}">
-    <small class="text-muted-el d-block mt-1">Jam operasional {{ pengaturan('jam_buka') }}–{{ pengaturan('jam_tutup') }} WIB · Libur: {{ pengaturan('hari_libur') }}</small>
+    <small class="text-muted-el d-block mt-1">Jam operasional {{ \App\Services\JadwalService::keteranganJam() }} WIB @if(pengaturan('hari_libur')) · Libur: {{ pengaturan('hari_libur') }} @endif</small>
 </div>
 
 <label class="small fw-bold text-uppercase mb-2 d-block">Pilih montir <span class="text-muted-el fw-normal text-lowercase">(beban antrean pada tanggal terpilih)</span></label>

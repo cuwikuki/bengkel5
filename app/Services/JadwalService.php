@@ -20,6 +20,28 @@ class JadwalService
         return in_array($namaHari, $libur);
     }
 
+    /** Jam buka pada tanggal tertentu; hari Minggu bisa mulai lebih siang. */
+    public static function jamBuka(Carbon $tanggal): string
+    {
+        $jamMinggu = $tanggal->isSunday() ? pengaturan('jam_buka_minggu') : null;
+
+        return $jamMinggu ?: pengaturan('jam_buka', '08:00');
+    }
+
+    /** Teks jam operasional untuk ditampilkan di website. */
+    public static function keteranganJam(): string
+    {
+        $tutup = pengaturan('jam_tutup', '17:00');
+        $teks = pengaturan('jam_buka', '08:00').'–'.$tutup;
+
+        $minggu = Carbon::now()->next(Carbon::SUNDAY);
+        if (! self::hariLibur($minggu) && self::jamBuka($minggu) !== pengaturan('jam_buka', '08:00')) {
+            $teks .= ' (Minggu '.self::jamBuka($minggu).'–'.$tutup.')';
+        }
+
+        return $teks;
+    }
+
     /**
      * Daftar slot untuk satu tanggal.
      * Jika $montirId null → slot tersedia bila minimal satu montir bebas.
@@ -33,7 +55,7 @@ class JadwalService
             return [];
         }
 
-        [$jb, $mb] = array_map('intval', explode(':', pengaturan('jam_buka', '08:00')));
+        [$jb, $mb] = array_map('intval', explode(':', self::jamBuka($tanggal)));
         [$jt, $mt] = array_map('intval', explode(':', pengaturan('jam_tutup', '17:00')));
         $langkah = max(30, (int) pengaturan('durasi_slot_menit', 60));
         $durasiMenit = max(30, $durasiMenit);

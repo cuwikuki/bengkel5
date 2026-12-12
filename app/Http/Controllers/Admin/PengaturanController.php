@@ -25,6 +25,7 @@ class PengaturanController extends Controller
             'email' => ['nullable', 'email'],
             'jam_buka' => ['required', 'date_format:H:i'],
             'jam_tutup' => ['required', 'date_format:H:i', 'after:jam_buka'],
+            'jam_buka_minggu' => ['nullable', 'date_format:H:i', 'before:jam_tutup'],
             'durasi_slot_menit' => ['required', 'integer', 'in:30,60,90,120'],
             'hari_libur' => ['nullable', 'string', 'max:100'],
             'ongkir_antar_toko' => ['required', 'integer', 'min:0'],

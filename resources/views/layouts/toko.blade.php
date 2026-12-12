@@ -22,7 +22,7 @@
                 <li class="d-none d-md-block"><span><i class="fa-solid fa-location-dot"></i>{{ pengaturan('alamat') }}</span></li>
             </ul>
             <ul class="header-links">
-                <li><span><i class="fa-solid fa-clock"></i>Buka {{ pengaturan('jam_buka') }}–{{ pengaturan('jam_tutup') }} WIB</span></li>
+                <li><span><i class="fa-solid fa-clock"></i>Buka {{ \App\Services\JadwalService::keteranganJam() }} WIB</span></li>
                 @auth
                     @if(auth()->user()->isStaf())
                         <li><a href="{{ route('admin.dashboard') }}"><i class="fa-solid fa-gauge"></i>Panel {{ ucfirst(auth()->user()->peran) }}</a></li>
