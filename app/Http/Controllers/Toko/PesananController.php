@@ -15,15 +15,6 @@ class PesananController extends Controller
         return Pesanan::where('pengguna_id', auth()->id())->where('nomor_pesanan', $nomor)->firstOrFail();
     }
 
-    public function index(Request $request)
-    {
-        $pesanan = Pesanan::where('pengguna_id', auth()->id())
-            ->when($request->filled('status'), fn ($q) => $q->where('status', $request->status))
-            ->with(['item'])->latest()->paginate(8)->withQueryString();
-
-        return view('toko.akun.pesanan-index', compact('pesanan'));
-    }
-
     public function show(string $nomor)
     {
         $pesanan = $this->milikSaya($nomor)->load(['item.produk.kategori', 'item.produk.gambarUtama', 'riwayat', 'pembayaran', 'booking.montir', 'booking.jasa']);

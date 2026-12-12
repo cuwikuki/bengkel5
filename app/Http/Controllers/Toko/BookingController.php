@@ -105,16 +105,6 @@ class BookingController extends Controller
             ->with('sukses', "Booking <b>{$booking->nomor_booking}</b> berhasil diajukan untuk ".tgl($mulai, 'l, d M Y · H:i').'. Kami akan segera mengonfirmasi.');
     }
 
-    public function index(Request $request)
-    {
-        $booking = Booking::where('pengguna_id', auth()->id())
-            ->with(['jasa', 'montir', 'kendaraan'])
-            ->when($request->filled('status'), fn ($q) => $q->where('status', $request->status))
-            ->latest('jadwal_mulai')->paginate(8)->withQueryString();
-
-        return view('toko.akun.booking-index', compact('booking'));
-    }
-
     public function show(string $nomor)
     {
         $booking = Booking::where('pengguna_id', auth()->id())->where('nomor_booking', $nomor)

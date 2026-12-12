@@ -16,8 +16,7 @@
                 </div>
                 <ul class="akun-menu">
                     <li class="{{ request()->routeIs('akun.index') ? 'active' : '' }}"><a href="{{ route('akun.index') }}"><i class="fa-solid fa-gauge"></i> Ringkasan &amp; Profil</a></li>
-                    <li class="{{ request()->routeIs('akun.pesanan.*') ? 'active' : '' }}"><a href="{{ route('akun.pesanan.index') }}"><i class="fa-solid fa-box"></i> Pesanan Saya</a></li>
-                    <li class="{{ request()->routeIs('akun.booking.*') ? 'active' : '' }}"><a href="{{ route('akun.booking.index') }}"><i class="fa-solid fa-screwdriver-wrench"></i> Booking Pemasangan</a></li>
+                    <li class="{{ request()->routeIs('akun.riwayat', 'akun.pesanan.*', 'akun.booking.*') ? 'active' : '' }}"><a href="{{ route('akun.riwayat') }}"><i class="fa-solid fa-clock-rotate-left"></i> Riwayat Pemesanan</a></li>
                     <li class="{{ request()->routeIs('akun.kendaraan.*') ? 'active' : '' }}"><a href="{{ route('akun.kendaraan.index') }}"><i class="fa-solid fa-car-side"></i> Kendaraan Saya</a></li>
                     <li class="{{ request()->routeIs('akun.notifikasi') ? 'active' : '' }}"><a href="{{ route('akun.notifikasi') }}"><i class="fa-solid fa-bell"></i> Notifikasi</a></li>
                     <li><a href="#" onclick="event.preventDefault();document.getElementById('logoutForm').submit()"><i class="fa-solid fa-right-from-bracket"></i> Keluar</a></li>

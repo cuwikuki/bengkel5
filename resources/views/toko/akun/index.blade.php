@@ -3,10 +3,10 @@
 @section('akun')
 <div class="row g-3 mb-3">
     @foreach([
-        ['Pesanan aktif', $ringkasan['pesanan_aktif'], 'fa-box', route('akun.pesanan.index')],
-        ['Booking aktif', $ringkasan['booking_aktif'], 'fa-screwdriver-wrench', route('akun.booking.index')],
+        ['Pesanan aktif', $ringkasan['pesanan_aktif'], 'fa-box', route('akun.riwayat', ['jenis' => 'pesanan'])],
+        ['Booking aktif', $ringkasan['booking_aktif'], 'fa-screwdriver-wrench', route('akun.riwayat', ['jenis' => 'booking'])],
         ['Kendaraan', $ringkasan['kendaraan'], 'fa-car-side', route('akun.kendaraan.index')],
-        ['Total belanja', rupiah($ringkasan['total_belanja']), 'fa-wallet', route('akun.pesanan.index')],
+        ['Total belanja', rupiah($ringkasan['total_belanja']), 'fa-wallet', route('akun.riwayat', ['jenis' => 'pesanan'])],
     ] as [$label, $nilai, $ikon, $url])
         <div class="col-md-3 col-6">
             <a href="{{ $url }}" class="feature-box d-flex">
@@ -36,7 +36,7 @@
     </div>
     <div class="col-lg-6">
         <div class="el-card h-100">
-            <h3 class="el-card-title">Pesanan terbaru <a href="{{ route('akun.pesanan.index') }}" class="small text-red">Semua</a></h3>
+            <h3 class="el-card-title">Pesanan terbaru <a href="{{ route('akun.riwayat', ['jenis' => 'pesanan']) }}" class="small text-red">Semua</a></h3>
             @forelse($pesananTerbaru as $p)
                 <a href="{{ route('akun.pesanan.show', $p->nomor_pesanan) }}" class="d-flex justify-content-between border-bottom py-2 gap-2">
                     <div>

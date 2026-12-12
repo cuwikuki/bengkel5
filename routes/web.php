@@ -14,7 +14,8 @@ Route::get('/', [Toko\BerandaController::class, 'index'])->name('beranda');
 Route::get('/produk', [Toko\ProdukController::class, 'index'])->name('produk.index');
 Route::get('/produk/{slug}', [Toko\ProdukController::class, 'show'])->name('produk.show');
 Route::get('/layanan', [Toko\LayananController::class, 'index'])->name('layanan');
-Route::get('/cek-status', [Toko\LayananController::class, 'cekStatus'])->name('cek-status');
+// Tautan lama "Lacak Status" diarahkan ke riwayat pemesanan
+Route::redirect('/cek-status', '/akun/riwayat');
 
 // F-03 (B4) Komparasi produk — disimpan di session, boleh tanpa login
 Route::get('/bandingkan', [Toko\BandingkanController::class, 'index'])->name('bandingkan.index');
@@ -50,14 +51,17 @@ Route::middleware(['auth', 'peran:pelanggan'])->group(function () {
         Route::put('/', [Toko\AkunController::class, 'update'])->name('update');
         Route::put('/password', [Toko\AkunController::class, 'password'])->name('password');
         Route::get('/notifikasi', [Toko\AkunController::class, 'notifikasi'])->name('notifikasi');
+        Route::get('/riwayat', [Toko\RiwayatController::class, 'index'])->name('riwayat');
 
-        Route::get('/pesanan', [Toko\PesananController::class, 'index'])->name('pesanan.index');
+        // Daftar pesanan & booking sudah digabung di riwayat; alamat lama dialihkan
+        Route::redirect('/pesanan', '/akun/riwayat?jenis=pesanan');
+        Route::redirect('/booking', '/akun/riwayat?jenis=booking');
+
         Route::get('/pesanan/{nomor}', [Toko\PesananController::class, 'show'])->name('pesanan.show');
         Route::post('/pesanan/{nomor}/bayar', [Toko\PesananController::class, 'bayar'])->name('pesanan.bayar');
         Route::post('/pesanan/{nomor}/batal', [Toko\PesananController::class, 'batal'])->name('pesanan.batal');
         Route::post('/pesanan/{nomor}/terima', [Toko\PesananController::class, 'terima'])->name('pesanan.terima');
 
-        Route::get('/booking', [Toko\BookingController::class, 'index'])->name('booking.index');
         Route::get('/booking/{nomor}', [Toko\BookingController::class, 'show'])->name('booking.show');
         Route::post('/booking/{nomor}/batal', [Toko\BookingController::class, 'batal'])->name('booking.batal');
         Route::post('/booking/{nomor}/bayar', [Toko\BookingController::class, 'bayar'])->name('booking.bayar');

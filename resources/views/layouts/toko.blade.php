@@ -89,8 +89,7 @@
                                 </a>
                                 <ul class="dropdown-menu dropdown-menu-end">
                                     <li><a class="dropdown-item" href="{{ route('akun.index') }}"><i class="fa-solid fa-user"></i> Profil Saya</a></li>
-                                    <li><a class="dropdown-item" href="{{ route('akun.pesanan.index') }}"><i class="fa-solid fa-box"></i> Pesanan Saya</a></li>
-                                    <li><a class="dropdown-item" href="{{ route('akun.booking.index') }}"><i class="fa-solid fa-screwdriver-wrench"></i> Booking Pemasangan</a></li>
+                                    <li><a class="dropdown-item" href="{{ route('akun.riwayat') }}"><i class="fa-solid fa-clock-rotate-left"></i> Riwayat Pemesanan</a></li>
                                     <li><a class="dropdown-item" href="{{ route('akun.kendaraan.index') }}"><i class="fa-solid fa-car-side"></i> Kendaraan Saya</a></li>
                                     <li><a class="dropdown-item" href="{{ route('akun.notifikasi') }}"><i class="fa-solid fa-bell"></i> Notifikasi</a></li>
                                     <li><hr class="dropdown-divider"></li>
@@ -121,7 +120,7 @@
                     <li class="{{ request('kategori') === $k->slug ? 'active' : '' }}"><a href="{{ route('produk.index', ['kategori' => $k->slug]) }}">{{ $k->nama }}</a></li>
                 @endforeach
                 <li class="{{ request()->routeIs('layanan') ? 'active' : '' }}"><a href="{{ route('layanan') }}">Layanan &amp; Montir</a></li>
-                <li class="{{ request()->routeIs('cek-status') ? 'active' : '' }}"><a href="{{ route('cek-status') }}">Lacak Status</a></li>
+                <li class="{{ request()->routeIs('akun.riwayat') ? 'active' : '' }}"><a href="{{ route('akun.riwayat') }}">Riwayat Pemesanan</a></li>
             </ul>
         </div>
     </div>
@@ -151,11 +150,10 @@
 <div id="newsletter">
     <div class="container">
         <div class="newsletter">
-            <p>Lacak <strong>pesanan atau booking</strong> Anda</p>
-            <form action="{{ route('cek-status') }}" method="GET">
-                <input class="input" name="nomor" placeholder="Masukkan nomor pesanan / booking (mis. RV-2611-0001)">
-                <button class="newsletter-btn"><i class="fa-solid fa-magnifying-glass-location"></i> Lacak</button>
-            </form>
+            <p>Cek status <strong>pesanan atau booking</strong> Anda</p>
+            <div class="mb-3">
+                <a href="{{ route('akun.riwayat') }}" class="primary-btn"><i class="fa-solid fa-clock-rotate-left"></i> Riwayat Pemesanan</a>
+            </div>
             <ul class="newsletter-follow">
                 <li><a href="https://wa.me/{{ pengaturan('whatsapp') }}" target="_blank" rel="noopener" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a></li>
                 <li><a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a></li>
@@ -198,7 +196,7 @@
                             <li><a href="{{ route('booking.create') }}">Booking Pemasangan</a></li>
                             <li><a href="{{ route('layanan') }}">Daftar Jasa &amp; Montir</a></li>
                             <li><a href="{{ route('bandingkan.index') }}">Bandingkan Produk</a></li>
-                            <li><a href="{{ route('cek-status') }}">Lacak Pesanan</a></li>
+                            <li><a href="{{ route('akun.riwayat') }}">Riwayat Pemesanan</a></li>
                         </ul>
                     </div>
                 </div>
@@ -208,7 +206,6 @@
                         <ul class="footer-links">
                             <li><a href="{{ route('akun.index') }}">Akun Saya</a></li>
                             <li><a href="{{ route('keranjang.index') }}">Keranjang</a></li>
-                            <li><a href="{{ route('akun.pesanan.index') }}">Pesanan Saya</a></li>
                             <li><a href="{{ route('akun.kendaraan.index') }}">Kendaraan Saya</a></li>
                         </ul>
                     </div>
