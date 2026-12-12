@@ -37,7 +37,7 @@
             @foreach($booking->jasa as $j)
                 <div class="d-flex justify-content-between border-bottom py-2">
                     <div><b class="small text-uppercase">{{ $j->nama_jasa }}</b><br><small class="text-muted-el">± {{ $j->durasi_menit }} menit</small></div>
-                    <b>{{ $j->harga > 0 ? rupiah($j->harga) : 'Dikonfirmasi' }}</b>
+                    <b>{{ $j->gratis ? 'Gratis' : ($j->harga > 0 ? rupiah($j->harga) : 'Dikonfirmasi') }}</b>
                 </div>
             @endforeach
             <div class="d-flex justify-content-between pt-3"><b class="text-uppercase">Total jasa</b><b class="text-red fs-5">{{ $booking->perlu_konfirmasi_harga ? 'Menunggu konfirmasi' : rupiah($booking->total_harga_jasa) }}</b></div>

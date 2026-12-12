@@ -94,7 +94,7 @@ class BookingController extends Controller
                     }
                 }
                 $total = (float) $booking->jasa()->sum('harga');
-                if ($booking->perlu_konfirmasi_harga && $aksi === 'konfirmasi' && $booking->jasa()->where('harga', '<=', 0)->exists()) {
+                if ($booking->perlu_konfirmasi_harga && $aksi === 'konfirmasi' && $booking->jasa()->whereNotNull('jasa_id')->where('harga', '<=', 0)->exists()) {
                     return 'Tetapkan harga untuk semua jasa yang perlu konfirmasi.';
                 }
                 $booking->update([

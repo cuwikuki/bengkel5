@@ -6,7 +6,7 @@
 @section('content')
 <div class="section pt-4">
     <div class="container">
-        <form method="POST" action="{{ route('checkout.store') }}" id="formJadwal">
+        <form method="POST" action="{{ route('checkout.store') }}" id="formJadwal" data-durasi-dasar="{{ \App\Models\JasaBooking::DURASI_PEMASANGAN_PRODUK }}">
             @csrf
             <div class="row g-4">
                 <div class="col-lg-7">
@@ -27,12 +27,21 @@
                             </div>
                             <div class="col-md-6">
                                 <label class="jasa-option h-100"><input type="radio" name="metode_pemasangan" value="jasa_montir" @checked(old('metode_pemasangan') === 'jasa_montir')>
-                                    <span><b class="small text-uppercase d-block">Dipasang oleh montir</b><small class="text-muted-el">Booking jadwal & pilih montir sekarang.</small></span></label>
+                                    <span><b class="small text-uppercase d-block">Dipasang oleh montir</b><small class="text-muted-el">Pemasangan gratis. Pilih montir & jadwal sekarang.</small></span></label>
                             </div>
                         </div>
 
                         <div id="blokMontir" class="mt-3">
-                            <p class="small fw-bold text-uppercase mb-2">Jasa pemasangan</p>
+                            <label class="small fw-bold text-uppercase">Kendaraan</label>
+                            @if($kendaraan->isEmpty())
+                                <div class="small text-muted-el mb-3">Belum ada kendaraan tersimpan. <a href="{{ route('akun.kendaraan.index') }}" class="text-red fw-bold">Tambah kendaraan</a> (opsional).</div>
+                            @else
+                                <select name="kendaraan_id" class="input-el mb-3">
+                                    @foreach($kendaraan as $k)<option value="{{ $k->id }}" @selected(old('kendaraan_id') == $k->id)>{{ $k->label }}</option>@endforeach
+                                </select>
+                            @endif
+                            @include('partials.pilih-jadwal', ['tanggal' => now()->addDay()])
+                            <p class="small fw-bold text-uppercase mb-2 mt-3">Jasa tambahan <span class="text-muted-el fw-normal text-lowercase">(opsional)</span></p>
                             <div class="row g-2 mb-3">
                                 @foreach($jasa as $j)
                                     <div class="col-md-6">
@@ -43,15 +52,6 @@
                                     </div>
                                 @endforeach
                             </div>
-                            <label class="small fw-bold text-uppercase">Kendaraan</label>
-                            @if($kendaraan->isEmpty())
-                                <div class="small text-muted-el mb-3">Belum ada kendaraan tersimpan. <a href="{{ route('akun.kendaraan.index') }}" class="text-red fw-bold">Tambah kendaraan</a> (opsional).</div>
-                            @else
-                                <select name="kendaraan_id" class="input-el mb-3">
-                                    @foreach($kendaraan as $k)<option value="{{ $k->id }}" @selected(old('kendaraan_id') == $k->id)>{{ $k->label }}</option>@endforeach
-                                </select>
-                            @endif
-                            @include('partials.pilih-jadwal', ['tanggal' => now()->addDay()])
                         </div>
                     </div>
 
@@ -87,7 +87,8 @@
                         @endforeach
                         <hr class="my-2">
                         <div class="order-col"><span>Subtotal produk</span><b>{{ rupiah($subtotal) }}</b></div>
-                        <div class="order-col"><span>Jasa pemasangan</span><b id="totJasa">Rp0</b></div>
+                        <div class="order-col" id="barisPasang"><span>Pemasangan produk</span><b>Gratis</b></div>
+                        <div class="order-col"><span>Jasa tambahan</span><b id="totJasa">Rp0</b></div>
                         <div class="order-col"><span>Ongkos kirim</span><b id="totOngkir">Rp0</b></div>
                         <hr class="my-2">
                         <div class="order-col"><b class="text-uppercase">Total</b><span class="order-total" id="totAll">{{ rupiah($subtotal) }}</span></div>
@@ -110,6 +111,7 @@
     function hitung() {
         const montir = form.querySelector('input[name="metode_pemasangan"]:checked').value === 'jasa_montir';
         document.getElementById('blokMontir').style.display = montir ? '' : 'none';
+        document.getElementById('barisPasang').style.display = montir ? '' : 'none';
         document.getElementById('blokKirim').style.display = montir ? 'none' : '';
         const kirim = form.querySelector('input[name="metode_pengiriman"]:checked');
         document.getElementById('blokAlamat').style.display = (!montir && kirim && kirim.value !== 'ambil_di_toko') ? '' : 'none';

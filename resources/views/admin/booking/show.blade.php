@@ -26,7 +26,7 @@
                 <thead><tr><th>Jasa</th><th class="text-center">Durasi</th><th class="text-end">Harga</th></tr></thead>
                 <tbody>
                 @foreach($booking->jasa as $j)
-                    <tr><td>{{ $j->nama_jasa }}</td><td class="text-center">{{ $j->durasi_menit }} mnt</td><td class="text-end">{{ $j->harga > 0 ? rupiah($j->harga) : 'Perlu ditetapkan' }}</td></tr>
+                    <tr><td>{{ $j->nama_jasa }}</td><td class="text-center">{{ $j->durasi_menit }} mnt</td><td class="text-end">{{ $j->gratis ? 'Gratis' : ($j->harga > 0 ? rupiah($j->harga) : 'Perlu ditetapkan') }}</td></tr>
                 @endforeach
                 <tr><td colspan="2" class="text-end">Total jasa</td><td class="text-end text-brand">{{ rupiah($booking->total_harga_jasa) }}</td></tr>
                 </tbody>
@@ -75,7 +75,7 @@
                         <div class="col-5"><label class="form-label-hz">Jam</label><input type="time" name="jam" class="form-control-hz sm" value="{{ $booking->jadwal_mulai->format('H:i') }}" step="1800"></div>
                     </div>
                     @foreach($booking->jasa as $j)
-                        @if($booking->perlu_konfirmasi_harga || $j->harga <= 0)
+                        @if(! $j->gratis && ($booking->perlu_konfirmasi_harga || $j->harga <= 0))
                             <div class="mb-2"><label class="form-label-hz">Harga: {{ $j->nama_jasa }}</label><input type="number" name="harga[{{ $j->id }}]" class="form-control-hz sm" value="{{ $j->harga > 0 ? (int) $j->harga : '' }}" min="0" step="5000" required></div>
                         @endif
                     @endforeach

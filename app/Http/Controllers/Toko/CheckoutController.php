@@ -61,7 +61,7 @@ class CheckoutController extends Controller
             'metode_pengiriman' => ['required_if:metode_pemasangan,pasang_sendiri', Rule::in(array_keys(Pesanan::PENGIRIMAN))],
             'alamat_pengiriman' => ['nullable', 'required_if:metode_pengiriman,antar_toko,ekspedisi', 'string', 'max:500'],
             'metode_bayar' => ['required', Rule::in(['simulasi_transfer', 'bayar_di_bengkel'])],
-            'jasa' => ['required_if:metode_pemasangan,jasa_montir', 'array'],
+            'jasa' => ['nullable', 'array'],
             'jasa.*' => ['exists:jasa,id'],
             'kendaraan_id' => ['nullable', Rule::exists('kendaraan', 'id')->where('pengguna_id', auth()->id())],
             'montir_id' => ['nullable', 'exists:montir,id'],
@@ -80,7 +80,8 @@ class CheckoutController extends Controller
 
         $jasaDipilih = $pasangMontir ? Jasa::whereIn('id', $data['jasa'] ?? [])->where('tersedia', true)->get() : collect();
         $subtotalJasa = (float) $jasaDipilih->sum('harga');
-        $durasi = max(30, (int) $jasaDipilih->sum('durasi_menit'));
+        // Pemasangan produknya sendiri gratis; jasa tambahan menambah waktu pengerjaan
+        $durasi = JasaBooking::DURASI_PEMASANGAN_PRODUK + (int) $jasaDipilih->sum('durasi_menit');
         $perluKonfirmasi = $jasaDipilih->contains(fn ($j) => $j->perlu_konfirmasi_harga || $j->harga === null);
 
         $mulai = null;
@@ -154,6 +155,10 @@ class CheckoutController extends Controller
                     'status' => $perluKonfirmasi ? 'menunggu_konfirmasi' : 'diajukan',
                     'total_harga_jasa' => $subtotalJasa,
                     'perlu_konfirmasi_harga' => $perluKonfirmasi,
+                ]);
+                JasaBooking::create([
+                    'booking_id' => $booking->id, 'jasa_id' => null, 'nama_jasa' => JasaBooking::PEMASANGAN_PRODUK,
+                    'harga' => 0, 'durasi_menit' => JasaBooking::DURASI_PEMASANGAN_PRODUK,
                 ]);
                 foreach ($jasaDipilih as $j) {
                     JasaBooking::create([

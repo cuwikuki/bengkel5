@@ -90,7 +90,6 @@
                         <form method="POST" action="{{ route('bandingkan.tambah', $produk) }}">@csrf
                             <button class="outline-btn btn-sm"><i class="fa-solid fa-code-compare"></i> Bandingkan</button>
                         </form>
-                        <a href="{{ route('booking.create', ['produk' => $produk->id]) }}" class="outline-btn"><i class="fa-solid fa-screwdriver-wrench"></i> Booking Pemasangan</a>
                         <a href="https://wa.me/{{ pengaturan('whatsapp') }}?text={{ urlencode('Halo, saya ingin bertanya tentang '.$produk->nama) }}" target="_blank" rel="noopener" class="outline-btn"><i class="fa-brands fa-whatsapp"></i> Tanya</a>
                     </div>
 

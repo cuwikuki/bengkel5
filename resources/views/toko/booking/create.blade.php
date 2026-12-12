@@ -9,6 +9,7 @@
         @guest
             <div class="alert alert-info alert-el"><i class="fa-solid fa-circle-info"></i> Anda bisa melihat jadwal & antrean montir. Untuk mengirim booking, silakan <a href="{{ route('login') }}" class="fw-bold text-red">masuk</a> atau <a href="{{ route('register') }}" class="fw-bold text-red">daftar</a> terlebih dahulu.</div>
         @endguest
+        <p class="small text-muted-el">Booking ini untuk memasang barang yang Anda bawa sendiri. Beli barang di toko kami? Pilih <b>Dipasang oleh montir</b> saat checkout, pemasangannya gratis.</p>
         <form method="POST" action="{{ route('booking.store') }}" id="formJadwal">
             @csrf
             <div class="row g-4">
@@ -49,11 +50,8 @@
                         @else
                             <p class="small text-muted-el">Kendaraan dipilih setelah masuk akun.</p>
                         @endauth
-                        <label class="small fw-bold text-uppercase">Barang yang akan dipasang <span class="text-muted-el fw-normal text-lowercase">(jika membawa sendiri / sudah beli)</span></label>
-                        <textarea name="info_barang_pelanggan" class="input-el" rows="2" placeholder="mis. Lampu LED H4 merek X, sudah dibeli di toko">{{ old('info_barang_pelanggan', $produkTerkait ? '1× '.$produkTerkait->nama.' (beli di Rifki Variasi)' : '') }}</textarea>
-                        @if($produkTerkait)
-                            <small class="text-muted-el">Belum membeli {{ $produkTerkait->nama }}? <a class="text-red fw-bold" href="{{ route('produk.show', $produkTerkait->slug) }}">Beli & pilih “Dipasang montir” saat checkout</a> agar barang & jadwal tergabung.</small>
-                        @endif
+                        <label class="small fw-bold text-uppercase">Barang yang akan dipasang</label>
+                        <textarea name="info_barang_pelanggan" class="input-el" rows="2" required placeholder="mis. Lampu LED H4 merek X yang saya bawa">{{ old('info_barang_pelanggan') }}</textarea>
                     </div>
 
                     <div class="el-card">

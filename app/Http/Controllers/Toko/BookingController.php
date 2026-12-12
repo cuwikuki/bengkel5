@@ -8,7 +8,6 @@ use App\Models\Jasa;
 use App\Models\JasaBooking;
 use App\Models\KategoriJasa;
 use App\Models\Pembayaran;
-use App\Models\Produk;
 use App\Models\RiwayatStatusBooking;
 use App\Services\BookingService;
 use App\Services\JadwalService;
@@ -29,9 +28,8 @@ class BookingController extends Controller
         $tanggal = $request->filled('tanggal') ? Carbon::parse($request->tanggal) : now()->addDay();
         $montir = JadwalService::bebanMontir($tanggal);
         $kendaraan = auth()->check() && ! auth()->user()->isStaf() ? auth()->user()->kendaraan : collect();
-        $produkTerkait = $request->filled('produk') ? Produk::find($request->produk) : null;
 
-        return view('toko.booking.create', compact('kategoriJasa', 'montir', 'kendaraan', 'produkTerkait', 'tanggal'));
+        return view('toko.booking.create', compact('kategoriJasa', 'montir', 'kendaraan', 'tanggal'));
     }
 
     /** JSON slot jadwal (dipakai form booking & checkout) */
@@ -61,8 +59,8 @@ class BookingController extends Controller
             'montir_id' => ['nullable', 'exists:montir,id'],
             'tanggal' => ['required', 'date', 'after_or_equal:today'],
             'jam' => ['required', 'date_format:H:i'],
-            'info_barang_pelanggan' => ['nullable', 'string', 'max:500'],
-        ], [], ['kendaraan_id' => 'kendaraan', 'jam' => 'jam booking']);
+            'info_barang_pelanggan' => ['required', 'string', 'max:500'],
+        ], [], ['kendaraan_id' => 'kendaraan', 'jam' => 'jam booking', 'info_barang_pelanggan' => 'barang yang akan dipasang']);
 
         $jasa = Jasa::whereIn('id', $data['jasa'])->where('tersedia', true)->get();
         $durasi = max(30, (int) $jasa->sum('durasi_menit'));
@@ -79,7 +77,7 @@ class BookingController extends Controller
                 'pengguna_id' => auth()->id(),
                 'jenis' => 'mandiri',
                 'kendaraan_id' => $data['kendaraan_id'],
-                'info_barang_pelanggan' => $data['info_barang_pelanggan'] ?? null,
+                'info_barang_pelanggan' => $data['info_barang_pelanggan'],
                 'jadwal_mulai' => $mulai,
                 'jadwal_selesai' => $mulai->copy()->addMinutes($durasi),
                 'montir_id' => $data['montir_id'] ?? null,

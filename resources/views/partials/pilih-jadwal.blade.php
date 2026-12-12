@@ -49,7 +49,7 @@
     const jamLama = @json(old('jam'));
 
     function durasi() {
-        let d = 0;
+        let d = parseInt(form.dataset.durasiDasar || 0);
         form.querySelectorAll('input[name="jasa[]"]:checked').forEach(c => d += parseInt(c.dataset.durasi || 0));
         return Math.max(30, d || 60);
     }

@@ -20,7 +20,6 @@
                 <button type="submit" aria-label="Bandingkan"><i class="fa-solid fa-code-compare"></i><span class="tooltipp">bandingkan</span></button>
             </form>
             <a href="{{ route('produk.show', $produk->slug) }}" aria-label="Lihat detail"><i class="fa-solid fa-eye"></i><span class="tooltipp">lihat detail</span></a>
-            <a href="{{ route('booking.create', ['produk' => $produk->id]) }}" aria-label="Booking pemasangan"><i class="fa-solid fa-screwdriver-wrench"></i><span class="tooltipp">booking pasang</span></a>
         </div>
     </div>
     <div class="add-to-cart">
