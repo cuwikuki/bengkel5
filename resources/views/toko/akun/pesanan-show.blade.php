@@ -63,7 +63,7 @@
         <div class="el-card">
             <h3 class="el-card-title">Pembayaran</h3>
             @php($bayar = $pesanan->pembayaran)
-            <div class="d-flex justify-content-between small mb-1"><span>Metode</span><b>{{ $bayar?->metode === 'bayar_di_bengkel' ? 'Bayar di bengkel' : 'Transfer (simulasi)' }}</b></div>
+            <div class="d-flex justify-content-between small mb-1"><span>Metode</span><b>{{ ['bayar_di_bengkel' => 'Bayar di bengkel', 'tunai' => 'Tunai', 'qris' => 'QRIS', 'transfer' => 'Transfer'][$bayar?->metode] ?? 'Transfer (simulasi)' }}</b></div>
             <div class="d-flex justify-content-between small mb-1"><span>Status</span>@include('partials.badge', ['status' => $pesanan->status_pembayaran, 'label' => label_status_bayar($pesanan->status_pembayaran)])</div>
             @if($bayar?->nomor_bukti)<div class="d-flex justify-content-between small"><span>Bukti</span><code>{{ $bayar->nomor_bukti }}</code></div>@endif
 

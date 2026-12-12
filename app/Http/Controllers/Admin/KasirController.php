@@ -38,24 +38,31 @@ class KasirController extends Controller
         $data = $request->validate([
             'item' => ['required', 'array', 'min:1'],
             'item.*' => ['integer', 'min:1'],
-            'nama_pembeli' => ['nullable', 'string', 'max:100'],
+            'email_pelanggan' => ['nullable', 'email', 'max:150'],
             'metode' => ['required', Rule::in(['tunai', 'transfer', 'qris'])],
             'dibayar' => ['nullable', 'numeric', 'min:0'],
-        ], [], ['item' => 'keranjang kasir']);
+        ], [], ['item' => 'keranjang kasir', 'email_pelanggan' => 'email pelanggan']);
+
+        // Email yang diisi harus milik pelanggan, supaya transaksi masuk ke riwayat pesanannya
+        $email = strtolower($data['email_pelanggan'] ?? '');
+        $pelanggan = $email ? User::where('peran', 'pelanggan')->where('aktif', true)->whereRaw('lower(email) = ?', [$email])->first() : null;
+        if ($email && ! $pelanggan) {
+            return back()->withInput()->with('error', 'Email '.e($email).' tidak terdaftar sebagai pelanggan. Periksa lagi, atau kosongkan untuk Pelanggan Umum.');
+        }
 
         $produk = Produk::aktif()->whereIn('id', array_keys($data['item']))->get()->keyBy('id');
         $total = $produk->sum(fn ($p) => $p->harga * $data['item'][$p->id]);
         if ($data['metode'] === 'tunai' && ($data['dibayar'] ?? 0) < $total) {
-            return back()->with('error', 'Uang yang diterima kurang dari total belanja ('.rupiah($total).').');
+            return back()->withInput()->with('error', 'Uang yang diterima kurang dari total belanja ('.rupiah($total).').');
         }
 
-        $pesanan = DB::transaction(function () use ($data, $produk, $total) {
-            $umum = User::withTrashed()->firstOrCreate(['email' => 'umum@rifki.test'], ['name' => 'Pelanggan Umum (Kasir)', 'password' => Str::random(24), 'peran' => 'pelanggan', 'aktif' => false]);
+        $pesanan = DB::transaction(function () use ($data, $produk, $total, $pelanggan) {
+            $pembeli = $pelanggan ?? User::withTrashed()->firstOrCreate(['email' => 'umum@rifki.test'], ['name' => 'Pelanggan Umum (Kasir)', 'password' => Str::random(24), 'peran' => 'pelanggan', 'aktif' => false]);
             $pesanan = Pesanan::create([
                 'nomor_pesanan' => Nomor::buat('KS', 'pesanan', 'nomor_pesanan'),
-                'pengguna_id' => $umum->id,
+                'pengguna_id' => $pembeli->id,
                 'sumber' => 'kasir',
-                'nama_pembeli' => $data['nama_pembeli'] ?: 'Pelanggan Umum',
+                'nama_pembeli' => $pelanggan?->name ?? 'Pelanggan Umum',
                 'metode_pemasangan' => 'pasang_sendiri',
                 'metode_pengiriman' => 'ambil_di_toko',
                 'subtotal_produk' => $total,

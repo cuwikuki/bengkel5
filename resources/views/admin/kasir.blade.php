@@ -36,15 +36,16 @@
             <div id="keranjangPos" style="max-height:300px;overflow:auto"><div class="empty-hz py-3" id="posKosong"><i class="fa-solid fa-cart-shopping"></i><p class="mb-0">Belum ada item.</p></div></div>
             <div id="inputItem"></div>
             <div class="d-flex justify-content-between align-items-center mt-3"><span class="text-hz-gray fw-bold">TOTAL</span><span class="fs-3 fw-bold text-brand" id="posTotal">Rp0</span></div>
-            <div class="mt-2"><label class="form-label-hz">Nama pembeli (opsional)</label><input name="nama_pembeli" class="form-control-hz sm" placeholder="Pelanggan Umum"></div>
+            <div class="mt-2"><label class="form-label-hz">Email pelanggan (opsional)</label><input type="email" name="email_pelanggan" class="form-control-hz sm" placeholder="Kosongkan untuk Pelanggan Umum" value="{{ old('email_pelanggan') }}">
+                <div class="hz-help">Diisi agar transaksi masuk ke riwayat pesanan pelanggan.</div></div>
             <div class="mt-2"><label class="form-label-hz">Metode bayar</label>
                 <div class="d-flex gap-2">
                     @foreach(['tunai' => 'Tunai', 'transfer' => 'Transfer', 'qris' => 'QRIS'] as $k => $v)
-                        <input type="radio" class="btn-check" name="metode" id="m{{ $k }}" value="{{ $k }}" @checked($k === 'tunai')><label class="btn-hz-light sm flex-fill justify-content-center" for="m{{ $k }}">{{ $v }}</label>
+                        <input type="radio" class="btn-check" name="metode" id="m{{ $k }}" value="{{ $k }}" @checked($k === old('metode', 'tunai'))><label class="btn-hz-light sm flex-fill justify-content-center" for="m{{ $k }}">{{ $v }}</label>
                     @endforeach
                 </div>
             </div>
-            <div class="mt-2" id="blokTunai"><label class="form-label-hz">Uang diterima</label><input type="number" name="dibayar" id="dibayar" class="form-control-hz" min="0" step="1000">
+            <div class="mt-2" id="blokTunai"><label class="form-label-hz">Uang diterima</label><input type="number" name="dibayar" id="dibayar" class="form-control-hz" min="0" step="1000" value="{{ old('dibayar') }}">
                 <div class="d-flex justify-content-between mt-1 small"><span class="text-hz-gray">Kembalian</span><b id="kembali">Rp0</b></div></div>
             <button class="btn-hz w-100 justify-content-center mt-3" id="btnSimpan" disabled><i class="fa-solid fa-check"></i> Simpan Transaksi</button>
         </form>
@@ -126,6 +127,14 @@
     }
     document.getElementById('cariPos').addEventListener('input', saring);
     document.getElementById('katPos').addEventListener('change', saring);
+    // Kembalikan isi kasir bila transaksi sebelumnya ditolak
+    Object.entries(@json((object) old('item', []))).forEach(([id, qty]) => {
+        const it = document.querySelector(`.pos-item[data-id="${id}"]`); if (!it) return;
+        const stok = parseInt(it.dataset.stok), jml = Math.min(parseInt(qty), stok);
+        if (jml > 0) keranjang[id] = {id, nama: it.dataset.nama, harga: parseInt(it.dataset.harga), qty: jml, stok};
+    });
+    if (!document.getElementById('mtunai').checked) document.getElementById('blokTunai').style.display = 'none';
+    render();
     @if($struk) new bootstrap.Modal(document.getElementById('modalStruk')).show(); @endif
 })();
 function cetak() {
