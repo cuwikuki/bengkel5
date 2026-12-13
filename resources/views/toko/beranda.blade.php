@@ -4,6 +4,7 @@
 @section('content')
 {{-- HERO --}}
 <section class="hero">
+    <video class="hero-video" src="{{ asset('assets/video/hero.mp4') }}" autoplay muted playsinline preload="auto" aria-hidden="true"></video>
     <div class="container py-5">
         <div class="row align-items-center g-5 py-lg-4">
             <div class="col-lg-6">
@@ -22,10 +23,11 @@
             </div>
             <div class="col-lg-6 d-none d-lg-block">
                 <div class="hero-visual">
-                    <i class="fa-solid fa-car-side main"></i>
-                    <div class="hero-chip" style="top:12%;left:-4%"><i class="fa-solid fa-circle-check"></i> Stok real-time</div>
-                    <div class="hero-chip" style="top:46%;right:-6%"><i class="fa-solid fa-user-gear"></i> Pilih montir sendiri</div>
-                    <div class="hero-chip" style="bottom:10%;left:6%"><i class="fa-solid fa-location-crosshairs"></i> Lacak progres pemasangan</div>
+                    <ul class="hero-pita">
+                        <li><i class="fa-solid fa-circle-check"></i> Stok real-time</li>
+                        <li><i class="fa-solid fa-user-gear"></i> Pilih montir</li>
+                        <li><i class="fa-solid fa-location-crosshairs"></i> Lacak progres</li>
+                    </ul>
                 </div>
             </div>
         </div>

@@ -219,7 +219,19 @@ a:hover, a:focus { color: var(--el-red); }
 /* ---------- Hero ---------- */
 .hero {
     background: radial-gradient(circle at 85% 30%, rgba(209,0,36,.35), transparent 40%), linear-gradient(120deg, #15161D 0%, #1E1F29 60%, #2B2D42 100%);
-    color: #fff; position: relative; overflow: hidden;
+    color: #fff; position: relative; overflow: hidden; isolation: isolate;
+}
+/* Video bumper: latar hitamnya lebur lewat "screen", merahnya disamakan dengan merah toko */
+.hero .hero-video {
+    position: absolute; z-index: 0; top: 50%; right: -1%; width: 56%; aspect-ratio: 16/9; object-fit: cover;
+    transform: translateY(-50%); pointer-events: none; mix-blend-mode: screen;
+    filter: hue-rotate(-7deg) saturate(.95) brightness(.86);
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 16%, #000 90%, transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 16%, #000 90%, transparent);
+}
+.hero > .container { position: relative; z-index: 1; }
+@media (max-width: 991px) {
+    .hero .hero-video { top: 0; right: 0; width: 100%; height: 100%; aspect-ratio: auto; object-fit: contain; object-position: center 72%; transform: none; opacity: .28; -webkit-mask-image: none; mask-image: none; }
 }
 .hero::after {
     content: ""; position: absolute; right: -120px; top: -60px; width: 520px; height: 520px; border-radius: 50%;
@@ -228,17 +240,19 @@ a:hover, a:focus { color: var(--el-red); }
 .hero h1 { color: #fff; font-size: 44px; font-weight: 800; text-transform: uppercase; line-height: 1.12; }
 .hero h1 span { color: var(--el-red); }
 .hero p.lead { color: #B9BABC; font-size: 16px; }
-.hero .hero-visual {
-    position: relative; z-index: 1; aspect-ratio: 1/1; max-width: 420px; margin-left: auto; border-radius: 50%;
-    background: radial-gradient(circle, rgba(255,255,255,.12), rgba(255,255,255,.02) 65%);
-    display: flex; align-items: center; justify-content: center;
+/* Pita keunggulan di bawah logo video: gelap dan miring, senada dengan garis balap di video */
+.hero .hero-visual { display: flex; align-items: flex-end; justify-content: center; min-height: 440px; }
+.hero .hero-pita {
+    display: flex; list-style: none; margin: 0; padding: 0; transform: skewX(-18deg);
+    background: rgba(14,15,21,.82); border-bottom: 2px solid var(--el-red); backdrop-filter: blur(6px);
 }
-.hero .hero-visual i.main { font-size: 180px; color: #fff; filter: drop-shadow(0 25px 30px rgba(0,0,0,.45)); }
-.hero .hero-chip {
-    position: absolute; background: #fff; color: var(--el-title); border-radius: 40px; padding: 10px 16px; font-weight: 700; font-size: 12px;
-    box-shadow: 0 10px 30px rgba(0,0,0,.25); display: flex; align-items: center; gap: 8px;
+.hero .hero-pita li {
+    transform: skewX(18deg); display: flex; align-items: center; justify-content: center; gap: 8px; padding: 13px 20px;
+    color: #E6E7EA; font-size: 11px; font-weight: 700; letter-spacing: 1.2px; text-transform: uppercase; white-space: nowrap;
 }
-.hero .hero-chip i { color: var(--el-red); }
+.hero .hero-pita li + li { box-shadow: -1px 0 0 rgba(255,255,255,.12); }
+.hero .hero-pita i { color: var(--el-red); font-size: 14px; }
+@media (max-width: 1199px) { .hero .hero-pita li { padding: 11px 12px; font-size: 10px; letter-spacing: .5px; gap: 6px; } }
 .hero-stat { border-left: 3px solid var(--el-red); padding-left: 12px; }
 .hero-stat b { display: block; font-size: 22px; color: #fff; }
 .hero-stat span { font-size: 12px; color: #B9BABC; }
