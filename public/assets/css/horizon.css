@@ -115,6 +115,8 @@ h1, h2, h3, h4, h5, h6 { color: var(--hz-navy); font-weight: 700; }
 .hz-stat p { margin: 0; font-size: 14px; color: var(--hz-gray); font-weight: 500; }
 .hz-stat h4 { margin: 2px 0 0; font-size: 24px; font-weight: 700; letter-spacing: -.5px; }
 .hz-stat small { font-size: 12px; }
+/* Dashboard: enam kartu 3x2 dengan tinggi seragam, walau hanya satu yang punya baris tambahan */
+.hz-stats .hz-stat { min-height: 112px; }
 
 /* ---------- Tombol ---------- */
 .btn-hz, .btn-hz-light { white-space: nowrap; }

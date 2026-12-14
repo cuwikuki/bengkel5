@@ -91,11 +91,16 @@
 </div>
 @endif
 
-{{-- PRODUK TERBARU --}}
-<div class="section">
+{{-- PRODUK TERBARU: etalase dengan animasi saat di-scroll --}}
+<div class="section showcase" id="showcase">
+    <span class="showcase-cahaya" aria-hidden="true"></span>
+    <span class="showcase-tulisan" aria-hidden="true">New Arrival</span>
     <div class="container">
         <div class="section-title">
-            <h3 class="title">Produk Terbaru</h3>
+            <div>
+                <span class="showcase-eyebrow">Koleksi Pilihan</span>
+                <h3 class="title">Produk Terbaru</h3>
+            </div>
             <ul class="section-nav">
                 <li><a class="active" href="{{ route('produk.index') }}">Semua</a></li>
                 @foreach($kategori->take(4) as $k)
@@ -103,13 +108,22 @@
                 @endforeach
             </ul>
         </div>
-        <div class="row product-wrap">
+        <div class="showcase-lintasan" tabindex="0" role="region" aria-label="Produk terbaru, geser ke samping">
             @foreach($terbaru as $p)
-                <div class="col-lg-3 col-6">@include('partials.kartu-produk', ['produk' => $p])</div>
+                <div class="showcase-item">@include('partials.kartu-produk', ['produk' => $p])</div>
             @endforeach
+        </div>
+        <div class="showcase-kendali">
+            <div class="showcase-progres" aria-hidden="true"><span></span></div>
+            <button type="button" data-geser="-1" aria-label="Produk sebelumnya"><i class="fa-solid fa-arrow-left"></i></button>
+            <button type="button" data-geser="1" aria-label="Produk berikutnya"><i class="fa-solid fa-arrow-right"></i></button>
         </div>
     </div>
 </div>
+
+@push('scripts')
+<script src="{{ asset('assets/js/showcase.js') }}?v={{ filemtime(public_path('assets/js/showcase.js')) }}"></script>
+@endpush
 
 {{-- HOT DEAL: CTA BOOKING --}}
 <div id="hot-deal">

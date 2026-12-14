@@ -8,7 +8,7 @@
     <link rel="icon" href="{{ asset('favicon.ico') }}">
     <link rel="stylesheet" href="{{ asset('assets/vendor/bootstrap/bootstrap.min.css') }}">
     <link rel="stylesheet" href="{{ asset('assets/vendor/fontawesome/css/all.min.css') }}">
-    <link rel="stylesheet" href="{{ asset('assets/css/electro.css') }}">
+    <link rel="stylesheet" href="{{ asset('assets/css/electro.css') }}?v={{ filemtime(public_path('assets/css/electro.css')) }}">
     @stack('styles')
 </head>
 <body>

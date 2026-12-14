@@ -3,29 +3,29 @@
 
 @section('content')
 @php($naik = $stat['pendapatan_bulan_lalu'] > 0 ? ($stat['pendapatan_bulan_ini'] - $stat['pendapatan_bulan_lalu']) / $stat['pendapatan_bulan_lalu'] * 100 : null)
-<div class="row g-3 mb-3">
-    <div class="col-xxl-2 col-xl-4 col-md-6">
+<div class="row g-3 mb-3 hz-stats">
+    <div class="col-lg-4 col-sm-6">
         <div class="hz-stat"><div class="hz-stat-icon"><i class="fa-solid fa-chart-simple"></i></div>
             <div><p>Pendapatan hari ini</p><h4>{{ rupiah($stat['pendapatan_hari_ini']) }}</h4></div></div>
     </div>
-    <div class="col-xxl-2 col-xl-4 col-md-6">
+    <div class="col-lg-4 col-sm-6">
         <div class="hz-stat"><div class="hz-stat-icon"><i class="fa-solid fa-sack-dollar"></i></div>
             <div><p>Bulan ini</p><h4>{{ rupiah($stat['pendapatan_bulan_ini']) }}</h4>
                 @if($naik !== null)<small class="{{ $naik >= 0 ? 'text-hz-green' : 'text-hz-red' }} fw-bold">{{ $naik >= 0 ? '+' : '' }}{{ number_format($naik, 1, ',', '.') }}%</small> <small class="text-hz-gray">dr bulan lalu</small>@endif</div></div>
     </div>
-    <div class="col-xxl-2 col-xl-4 col-md-6">
+    <div class="col-lg-4 col-sm-6">
         <div class="hz-stat"><div class="hz-stat-icon grad"><i class="fa-solid fa-receipt"></i></div>
             <div><p>Transaksi hari ini</p><h4>{{ $stat['transaksi_hari_ini'] }}</h4></div></div>
     </div>
-    <div class="col-xxl-2 col-xl-4 col-md-6">
+    <div class="col-lg-4 col-sm-6">
         <a href="{{ route('admin.pesanan.index', ['status' => 'pembayaran_dikonfirmasi']) }}" class="hz-stat"><div class="hz-stat-icon warn"><i class="fa-solid fa-box-open"></i></div>
             <div><p>Pesanan perlu diproses</p><h4>{{ $stat['pesanan_perlu_proses'] }}</h4></div></a>
     </div>
-    <div class="col-xxl-2 col-xl-4 col-md-6">
+    <div class="col-lg-4 col-sm-6">
         <a href="{{ route('admin.antrean') }}" class="hz-stat"><div class="hz-stat-icon ok"><i class="fa-solid fa-calendar-day"></i></div>
             <div><p>Booking hari ini</p><h4>{{ $stat['booking_hari_ini'] }}</h4></div></a>
     </div>
-    <div class="col-xxl-2 col-xl-4 col-md-6">
+    <div class="col-lg-4 col-sm-6">
         <a href="{{ route('admin.produk.index', ['urut' => 'stok']) }}" class="hz-stat"><div class="hz-stat-icon danger"><i class="fa-solid fa-triangle-exclamation"></i></div>
             <div><p>Stok menipis</p><h4>{{ $stat['stok_menipis'] }} <small class="text-hz-gray fw-500" style="font-size:13px">produk</small></h4></div></a>
     </div>
